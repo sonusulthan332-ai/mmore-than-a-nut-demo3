@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mmore than a nut · The journey of one coconut</title>
+<meta name="claude:search" content="A design concept website for a Kerala coconut brand, shown as a private preview. A scroll story follows one coconut from the palm: it falls, loses its husk to coir, cracks open, and becomes oil, food and shell craft, then the people, 50 years of the mill, certifications and the brand.">
+<meta name="description" content="Follow one coconut from the palm to everything it becomes. mmore than a nut, by Mezhukkattil Mills since 1976.">
+<meta name="theme-color" content="#120c07">
+<link rel="icon" href="assets/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120c07;--bg2:#1c130b;--cream:#f4ede1;--sand:#d9c29c;--gold:#c79a55;--mute:#b6a58c;--line:rgba(244,237,225,.14);
+--fh:"Outfit",-apple-system,"Helvetica Neue",Arial,sans-serif;--fb:"Figtree",-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--cream);font:16.5px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--fh);font-weight:300;letter-spacing:-.025em;line-height:1.05}
+.kick{font-family:var(--fh);font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.w{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+
+/* chrome */
+#pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#pre img{width:150px}
+#pre .bar{position:absolute;left:50%;bottom:18vh;width:140px;height:1px;background:var(--line);transform:translateX(-50%)}
+#pre .bar i{position:absolute;inset:0;background:var(--sand);transform-origin:left;transform:scaleX(0);transition:transform .3s}
+#pre.out{opacity:0;visibility:hidden}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,48px);pointer-events:none}
+.top>*{pointer-events:auto}
+.top img{width:96px}
+.top a.cta{font-family:var(--fh);font-size:14px;border:1px solid rgba(244,237,225,.4);border-radius:99px;padding:9px 18px;background:rgba(18,12,7,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:51;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.chap{position:fixed;right:clamp(16px,3vw,40px);bottom:24px;z-index:50;font-family:var(--fh);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);text-align:right}
+.chap b{display:block;font-weight:300;font-size:26px;letter-spacing:-.02em;text-transform:none;color:var(--cream)}
+.concept{position:fixed;left:clamp(16px,3vw,40px);bottom:24px;z-index:50;font-size:11.5px;color:var(--mute);opacity:.8}
+
+/* scenes */
+.scene{position:relative;height:100vh;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0}
+.layer>img{width:100%;height:100%;object-fit:cover}
+.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,7,.55),rgba(18,12,7,.15) 40%,rgba(18,12,7,.75))}
+.beat{position:absolute;z-index:6;left:clamp(20px,6vw,90px);right:clamp(20px,6vw,90px);opacity:0}
+.beat.b{bottom:clamp(70px,13vh,130px)}
+.beat.t{top:clamp(90px,16vh,150px)}
+.beat.c{top:50%;transform:translateY(-50%);text-align:center}
+.beat h2{font-size:clamp(34px,5.6vw,84px);max-width:16ch}
+.beat.c h2{margin:0 auto}
+.beat p{font-size:clamp(16px,1.5vw,19px);color:#e3d6c1;max-width:520px;margin-top:14px}
+.beat.c p{margin:14px auto 0}
+.beat .kick{display:block;margin-bottom:14px}
+.beat em{font-style:normal;color:var(--sand)}
+.nut{position:absolute;z-index:4;left:50%;top:50%;width:min(34vmin,300px);aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform}
+.nut img,.nut canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.nut.seq{width:min(84vmin,760px)}
+.nut canvas{filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+#husk .nut.seq{width:min(92vmin,820px)}#crack .nut.seq{width:min(88vmin,800px)}
+.shadow{position:absolute;z-index:3;left:50%;top:calc(50% + min(15vmin,140px));width:min(30vmin,260px);height:28px;margin-left:calc(min(30vmin,260px)/-2);border-radius:50%;background:radial-gradient(rgba(0,0,0,.6),transparent 70%);opacity:0}
+.hint{position:absolute;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--fh);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sand);display:flex;flex-direction:column;align-items:center;gap:10px}
+.hint i{width:1px;height:46px;background:linear-gradient(var(--sand),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* husk */
+#fall{perspective:900px}
+#sky,#ground{will-change:transform}
+#husk{background:radial-gradient(ellipse at 50% 55%,#3a2715 0%,#1c130b 55%,#120c07 100%)}
+.fibre{position:absolute;z-index:3;left:50%;top:50%;width:6px;height:60px;border-radius:3px;background:linear-gradient(#c9a26a,#8a6236);opacity:0;transform-origin:50% 100%}
+.card{position:absolute;z-index:5;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);opacity:0}
+.card img{width:100%;height:100%;object-fit:cover}
+.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(18,12,7,.85));font-family:var(--fh);font-size:15px}
+#coirB{position:absolute;z-index:6;width:min(26vw,300px);right:calc(clamp(20px,7vw,110px) + min(22vw,280px));top:62%;opacity:0}
+#coirB img{filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+#coirCard{right:clamp(20px,7vw,110px);top:50%;width:min(30vw,380px);aspect-ratio:4/5;transform:translateY(-50%)}
+
+/* crack */
+#crack{background:radial-gradient(ellipse at 50% 50%,#2c1e11 0%,#120c07 70%)}
+.half{position:absolute;z-index:4;left:50%;top:50%;width:min(64vmin,620px);aspect-ratio:900/518;transform:translate(-50%,-50%);opacity:0}
+.half img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.half.l{clip-path:inset(0 50% 0 0)}
+.half.r{clip-path:inset(0 0 0 50%)}
+.drop{position:absolute;z-index:5;left:50%;top:50%;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff,rgba(220,235,245,.7) 40%,rgba(180,200,215,.25));opacity:0}
+
+/* inside */
+#inside{background:var(--bg2)}
+.gift{position:absolute;inset:0;z-index:5;opacity:0;visibility:hidden}
+.gift .head{position:absolute;left:clamp(20px,6vw,90px);top:clamp(100px,18vh,160px);max-width:420px}
+.gift h2{font-size:clamp(32px,4.4vw,64px)}
+.gift p{color:#e3d6c1;margin-top:12px}
+.orbit{position:absolute;right:clamp(20px,6vw,90px);top:50%;transform:translateY(-50%);width:min(52vw,640px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.orbit figure{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#2a1d12}
+.orbit figure img{width:100%;height:100%;object-fit:cover}
+.orbit figure.cut{background:radial-gradient(circle at 50% 45%,#3b2a1a,#22170d)}
+.orbit figure.cut img{object-fit:contain;padding:12%}
+.orbit figure.wht{background:#fff}.orbit figure.wht img{object-fit:cover}
+.orbit figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(transparent,rgba(18,12,7,.85));font-family:var(--fh);font-size:15px}
+#mini{position:absolute;z-index:4;left:clamp(20px,6vw,90px);bottom:clamp(50px,10vh,100px);width:min(26vw,300px)}
+#mini img{filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.steps{position:absolute;z-index:6;left:clamp(20px,6vw,90px);bottom:clamp(20px,4vh,40px);display:flex;gap:18px;font-family:var(--fh);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.steps span.on{color:var(--cream)}
+
+/* oil */
+#oil{background:radial-gradient(ellipse at 50% 30%,#3a2a12 0%,#160f08 60%,#120c07 100%)}
+#bowl{position:absolute;z-index:4;left:50%;top:8%;width:min(30vmin,280px);transform:translateX(-50%);transform-origin:70% 40%}
+#bowl img{filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+#stream{position:absolute;z-index:3;left:calc(50% + min(12vmin,110px));top:calc(8% + min(13vmin,120px));width:8px;margin-left:-4px;height:44vh;border-radius:4px;background:linear-gradient(90deg,#b07a1e,#ffd27a 45%,#e8a93a 60%,#a26c17);transform-origin:top;transform:scaleY(0);box-shadow:0 0 24px rgba(255,190,80,.45)}
+#pouch{position:absolute;z-index:4;left:50%;bottom:6%;width:min(38vmin,340px);transform:translateX(-50%)}
+#pouch img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+#glow{position:absolute;z-index:2;left:50%;bottom:4%;width:min(70vmin,620px);aspect-ratio:1;margin-left:calc(min(70vmin,620px)/-2);border-radius:50%;background:radial-gradient(rgba(255,190,90,.35),transparent 65%);opacity:0}
+#oil .beat{max-width:32%}
+#oil .beat.l{left:clamp(20px,6vw,90px);right:auto;top:50%;transform:translateY(-50%)}
+#oil .beat.rr{right:clamp(20px,6vw,90px);left:auto;top:50%;transform:translateY(-50%);text-align:right}
+#oil .beat.rr h2,#oil .beat.rr p{margin-left:auto}
+
+/* hands */
+#hands{background:var(--bg)}
+.htrack{position:absolute;inset:0;display:flex;align-items:center;gap:4vw;padding-left:clamp(20px,6vw,90px);will-change:transform}
+.hintro{flex:0 0 min(38vw,480px)}
+.hintro h2{font-size:clamp(34px,4.6vw,68px)}
+.hintro p{color:#e3d6c1;margin-top:14px}
+.hp{flex:0 0 min(44vw,560px);height:70vh;position:relative;border-radius:10px;overflow:hidden}
+.hp img{width:118%;max-width:none;height:100%;object-fit:cover;margin-left:-9%}
+.hp figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px;background:linear-gradient(transparent,rgba(18,12,7,.9))}
+.hp figcaption b{display:block;font-family:var(--fh);font-weight:400;font-size:24px}
+.hp figcaption span{color:#e3d6c1;font-size:15px}
+
+/* years */
+#years{background:var(--bg2)}
+#yr{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:var(--fh);font-weight:200;font-size:clamp(120px,24vw,360px);line-height:1;letter-spacing:-.05em;color:var(--sand);font-variant-numeric:tabular-nums}
+#ym{position:absolute;left:0;right:0;top:calc(44% + clamp(70px,13vw,190px));text-align:center;padding:0 24px}
+#ym h3{font-size:clamp(22px,2.6vw,36px);font-weight:400}
+#ym p{color:var(--mute);margin-top:6px}
+#years .kick{position:absolute;left:0;right:0;top:clamp(100px,16vh,150px);text-align:center}
+.ybar{position:absolute;left:clamp(20px,10vw,160px);right:clamp(20px,10vw,160px);bottom:clamp(50px,9vh,90px);height:1px;background:var(--line)}
+.ybar i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.ybar span{position:absolute;top:12px;font-size:12px;color:var(--mute);transform:translateX(-50%)}
+
+/* static sections */
+.sec{padding:clamp(90px,12vw,150px) 0;position:relative}
+.sec h2{font-size:clamp(36px,5vw,72px)}
+.sec .lead{color:#e3d6c1;font-size:clamp(17px,1.5vw,19px);max-width:540px;margin-top:18px}
+.cg{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:56px}
+.cc{aspect-ratio:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cc .lg{width:60%;height:46%;display:flex;align-items:center;justify-content:center}
+.cc img{max-width:100%;max-height:100%;object-fit:contain;filter:brightness(0) invert(.92) sepia(.25);opacity:.9}
+.cc span{font-size:12px;color:var(--mute)}
+.brands{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;align-items:center;margin-top:60px;padding-top:40px;border-top:1px solid var(--line)}
+.brands div{height:46px;display:flex;align-items:center;justify-content:center}
+.brands img{max-width:100%;max-height:100%;object-fit:contain;opacity:.85}
+.brands span{font-family:var(--fh);font-size:21px;opacity:.85}
+#brand{background:var(--cream);color:#241c16}
+#brand .kick{color:#9a7440}
+#brand .lead{color:#6a5f54}
+.bigmark{width:min(70vw,640px);margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:70px}
+.col{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5;color:var(--cream)}
+.col img{width:100%;height:100%;object-fit:cover}
+.col::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(18,12,7,.8))}
+.col div{position:absolute;z-index:2;left:20px;right:20px;bottom:18px}
+.col small{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.col h3{font-size:26px;margin-top:2px}
+.stores{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;margin-top:clamp(90px,10vw,130px)}
+.stores .ph{border-radius:10px;overflow:hidden;aspect-ratio:4/3}
+.stores .ph img{width:100%;height:100%;object-fit:cover}
+.st{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid #e0d3bd;font-family:var(--fh);font-size:19px}
+.st:last-child{border-bottom:1px solid #e0d3bd}
+.st em{font-style:normal;font-family:var(--fb);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6a5f54}
+.st em.o{color:#3b5a2a}
+.btn{display:inline-flex;font-family:var(--fh);font-size:15px;border-radius:99px;padding:14px 26px}
+.btn.d{background:#1b120b;color:var(--cream)}
+.btn.o{box-shadow:inset 0 0 0 1px currentColor}
+footer{background:var(--bg);color:var(--mute);font-size:13px;padding:28px 0}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:820px){
+  .top img{width:84px}
+  .chap{display:none}
+  .concept{left:50%;transform:translateX(-50%);bottom:10px;white-space:nowrap}
+  #coirB{position:absolute;z-index:6;width:min(26vw,300px);right:calc(clamp(20px,7vw,110px) + min(22vw,280px));top:62%;opacity:0}
+#coirB img{filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+#coirCard{right:50%;transform:translate(50%,0);top:22vh;bottom:auto;width:58vw}
+  .orbit{left:20px;right:20px;width:auto;top:auto;bottom:70px;transform:none;gap:10px}
+  .gift .head{top:90px;right:20px}
+  .gift p{font-size:15px}
+  #mini{display:none}
+  .steps{left:20px;bottom:24px;gap:12px;font-size:10.5px}
+  #oil .beat{max-width:none}
+  #oil .beat.l{top:auto;bottom:auto;top:90px;transform:none;left:20px;right:20px}
+  #oil .beat.rr{top:auto;bottom:auto;top:90px;transform:none;left:20px;right:20px;text-align:left}
+  #oil .beat.rr h2,#oil .beat.rr p{margin-left:0}
+  #bowl{top:34%}
+  #stream{top:calc(34% + 13vmin);height:20vh}
+  .hintro{flex-basis:78vw}
+  .hp{flex-basis:78vw;height:62vh}
+  .cg{grid-template-columns:repeat(3,1fr)}
+  .cc{aspect-ratio:1;padding:10px;gap:8px}.cc span{font-size:10.5px}
+  .brands{grid-template-columns:repeat(3,1fr)}
+  .cols{grid-template-columns:1fr 1fr}
+  .stores{grid-template-columns:1fr}
+}
+
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips li{font-size:13.5px;border:1px solid rgba(244,237,225,.25);border-radius:99px;padding:6px 13px;color:#eadfcb}
+.stage{position:absolute;right:clamp(10px,4vw,60px);top:50%;transform:translateY(-50%);width:min(52vw,660px);aspect-ratio:1}
+.stage.wide{width:min(60vw,900px);aspect-ratio:840/560}
+.stage canvas,.stage img{width:100%;height:100%;object-fit:contain}
+.stage-label{font-family:var(--fh);font-size:22px;color:var(--sand)!important;margin-top:22px!important}
+.oilstage{left:50%;right:auto;transform:translate(-50%,-50%);width:auto;height:92vh;aspect-ratio:640/800}
+@media (max-width:820px){
+  .stage,.stage.wide{left:50%;right:auto;top:auto;bottom:6vh;transform:translateX(-50%);width:94vw}
+  .gift .head p{display:none}
+  .gift .head .stage-label{display:block}
+  .oilstage{top:auto;bottom:4vh;transform:translateX(-50%);height:62vh}
+  #husk .beat.b .chips li{font-size:12px}
+}
+</style>
+</head>
+<body class="lock">
+<div id="pre"><img src="assets/logo-light.png" alt="mmore than a nut"><div class="bar"><i id="preb"></i></div></div>
+<div class="prog" id="prog"></div>
+<div class="top"><a href="#fall"><img src="assets/logo-light.png" alt="mmore than a nut"></a><a class="cta" href="#brand">The brand</a></div>
+<div class="chap" id="chap"><span id="chapN">Chapter 1</span><b id="chapT">The fall</b></div>
+<div class="concept">Design concept · not the official website</div>
+
+<main>
+<!-- 1 fall -->
+<section id="fall" class="scene" data-n="1" data-t="The fall">
+  <div class="layer" id="sky"><img src="assets/palm.jpg" alt="Looking up into a coconut palm"></div>
+  <div class="layer" id="ground" style="transform:translateY(100%)"><img src="assets/grove.jpg" alt="The ground of a Kerala coconut grove"></div>
+  <div class="layer shade" style="pointer-events:none"></div>
+  <div class="shadow" id="fshadow"></div>
+  <div class="nut seq" id="fnut"><canvas id="cvFall" width="640" height="640" aria-label="A coconut tumbling as it falls"></canvas></div>
+  <div class="beat b" id="f1" style="opacity:1"><span class="kick">mmore than a nut · Mezhukkattil Mills, since 1976</span><h2>Every story here begins <em>thirty metres up.</em></h2></div>
+  <div class="beat t" id="f2"><h2>One coconut. <em>One fall.</em></h2></div>
+  <div class="beat b" id="f3"><h2>What happens next took us <em>fifty years</em> to master.</h2></div>
+  <div class="hint" id="hint">Scroll to follow the coconut<i></i></div>
+</section>
+
+<!-- 2 husk -->
+<section id="husk" class="scene" data-n="2" data-t="The husk">
+  <div class="nut seq" id="hnut"><canvas id="cvHusk" width="640" height="640" aria-label="The husk bursting away from the coconut"></canvas></div>
+  <div id="fibres"></div>
+    <div class="beat t" id="h1"><span class="kick">Chapter 2 · The husk</span><h2>First, the husk <em>comes away.</em></h2></div>
+  <div class="beat b" id="h2"><h2>Nothing is thrown out. The fibre becomes <em>coir.</em></h2><p>Kerala's golden fibre, spun into doormats, plant pots, rope and geotextiles.</p><ul class="chips"><li>Doormats</li><li>Coir pots</li><li>Hanging baskets</li><li>Rope</li><li>Geotextile</li><li>Cooling pads</li></ul></div>
+</section>
+
+<!-- 3 crack -->
+<section id="crack" class="scene" data-n="3" data-t="Inside">
+  <div class="nut seq" id="cnut"><canvas id="cvCrack" width="640" height="640" aria-label="The coconut cracking into two halves"></canvas></div>
+  <div id="drops"></div>
+  <div class="beat t" id="c1"><span class="kick">Chapter 3 · Inside</span><h2>One crack.</h2></div>
+  <div class="beat t" id="c2"><h2>Three gifts: <em>the kernel, the shell and the water.</em></h2></div>
+</section>
+
+<!-- 4 inside -->
+<section id="inside" class="scene" data-n="4" data-t="Three gifts">
+  <div class="gift" id="g1"><div class="head"><span class="kick">Gift one · The kernel</span><h2>The white heart.</h2><p>Pressed into oil, grated fresh, dried and ground into superfine milk powder.</p><ul class="chips"><li>Coconut oil</li><li>Virgin coconut oil</li><li>Grated coconut</li><li>Milk powder</li><li>Paste</li><li>Flour</li></ul><p class="stage-label" id="klab">The kernel</p></div>
+    <div class="stage wide"><canvas id="cvKernel" width="840" height="560" aria-label="Camera moving from the kernel to grated coconut to milk powder"></canvas></div></div>
+  <div class="gift" id="g2"><div class="head"><span class="kick">Gift two · The shell</span><h2>Hard, warm, beautiful.</h2><p>Polished into bowls and lamps, carved into jewellery, set into mosaic tiles.</p><ul class="chips"><li>Bowls</li><li>Shell lamps</li><li>Ladles</li><li>Jewellery</li><li>Mosaic tiles</li><li>Cladding</li></ul></div>
+    <div class="stage"><img src="assets/seq/crack/059.webp" alt="Two coconut halves"></div></div>
+  <div class="gift" id="g3"><div class="head"><span class="kick">Gift three · The water and sap</span><h2>Naturally sweet.</h2><p>Tender coconut water, and the sap of the flower turned into coconut sugar and nata de coco.</p><ul class="chips"><li>Tender coconut water</li><li>Coconut sugar</li><li>Nata de coco</li></ul></div>
+    <div class="stage"><canvas id="cvGreen" width="640" height="640" aria-label="A tender green coconut turning"></canvas></div></div>
+  <div class="steps"><span id="s1">Kernel</span><span id="s2">Shell</span><span id="s3">Water</span></div>
+</section>
+
+<!-- 5 oil -->
+<section id="oil" class="scene" data-n="5" data-t="The oil">
+  <div class="stage oilstage"><canvas id="cvOil" width="640" height="800" aria-label="Golden coconut oil pouring into a bowl"></canvas></div>
+  <div class="beat l" id="o1"><span class="kick">Chapter 5 · The oil</span><h2>Pressed at our mill.</h2></div>
+  <div class="beat rr" id="o2"><h2>Refined <em>without chemicals.</em></h2><p>A cold refining method registered with Intellectual Property India.</p></div>
+  <div class="beat l" id="o3"><h2>India's <em>first</em> BIS-certified coconut oil.</h2><p>mmo prana, licensed by the Bureau of Indian Standards in 2021.</p></div>
+</section>
+
+<!-- 6 hands -->
+<section id="hands" class="scene" data-n="6" data-t="The hands">
+  <div class="htrack" id="htrack">
+    <div class="hintro"><span class="kick">Chapter 6 · The hands</span><h2>Every coconut passes through <em>human hands.</em></h2><p>Climbers, dehuskers and coir spinners. Their skill is the real origin of everything we make.</p></div>
+    <figure class="hp"><img src="assets/climb.jpg" alt="A climber on a coconut palm"><figcaption><b>The climber</b><span>Up the palm with a loop of coir rope around the feet.</span></figcaption></figure>
+    <figure class="hp"><img src="assets/husk.jpg" alt="Husking a coconut on an iron spike"><figcaption><b>The dehusker</b><span>One push on the iron spike frees the fibre.</span></figcaption></figure>
+    <figure class="hp"><img src="assets/kernel.jpg" alt="A coconut split open"><figcaption><b>The kernel</b><span>Opened and dried before it reaches the mill.</span></figcaption></figure>
+    <div style="flex:0 0 6vw"></div>
+  </div>
+</section>
+
+<!-- 7 years -->
+<section id="years" class="scene" data-n="7" data-t="50 years">
+  <span class="kick">Chapter 7 · Fifty years</span>
+  <div id="yr">1976</div>
+  <div id="ym"><h3>Mezhukkattil Mills is founded</h3><p>Coconut oil and copra trading in Aluva.</p></div>
+  <div class="ybar"><i id="ybi"></i></div>
+</section>
+
+<!-- 8 recognised -->
+<section id="recognised" class="sec" data-n="8" data-t="Recognised"><div class="w">
+  <span class="kick">Chapter 8 · Recognised</span>
+  <h2 style="margin-top:16px;max-width:15ch">Checked by the people <em style="font-style:normal;color:var(--sand)">who check.</em></h2>
+  <div class="cg">
+    <div class="cc"><div class="lg"><img src="assets/certs/fda.png" alt=""></div><span>US FDA</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/bis.png" alt=""></div><span>BIS</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/fssc.png" alt=""></div><span>FSSC 22000</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/aeo.png" alt=""></div><span>AEO Tier II</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/eic.png" alt=""></div><span>Export Inspection Council</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/ipindia.png" alt=""></div><span>IP India</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/halal.png" alt=""></div><span>Halal</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/organic.png" alt=""></div><span>Organic</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/veg.png" alt=""></div><span>Vegetarian</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/ficci.png" alt=""></div><span>FICCI 2024</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/et.png" alt=""></div><span>ET Polymers 2022</span></div>
+    <div class="cc"><div class="lg"><img src="assets/certs/hp.png" alt=""></div><span>HP Inspiration 2022</span></div>
+  </div>
+  <div class="brands">
+    <div><img src="assets/partners/lulu.png" alt="Lulu"></div><div><img src="assets/partners/eastern.png" alt="Eastern"></div><div><img src="assets/partners/wipro.png" alt="Wipro"></div><div><img src="assets/partners/marico.png" alt="Marico"></div><div><img src="assets/partners/dabur.png" alt="Dabur"></div><div><span>Unilever</span></div>
+  </div>
+</div></section>
+
+<!-- 9 brand -->
+<section id="brand" class="sec" data-n="9" data-t="The brand"><div class="w">
+  <div style="text-align:center"><span class="kick">Chapter 9 · One name for all of it</span><div class="bigmark" style="margin-top:36px"><img src="assets/logo-dark.png" alt="mmore than a nut"></div><p class="lead" style="margin:28px auto 0">Everything one coconut can become, from a mill that has known the coconut for fifty years.</p></div>
+  <div class="cols">
+    <div class="col"><img src="assets/food.jpg" alt=""><div><small>Kernel and sap</small><h3>Food and oils</h3></div></div>
+    <div class="col"><img src="assets/lamps.jpg" alt=""><div><small>Shell</small><h3>Lamps and decor</h3></div></div>
+    <div class="col"><img src="assets/spoons.jpg" alt=""><div><small>Shell and trunk</small><h3>Kitchen</h3></div></div>
+    <div class="col"><img src="assets/jewel.jpg" alt=""><div><small>Shell</small><h3>Jewellery</h3></div></div>
+    <div class="col"><img src="assets/coir.jpg" alt=""><div><small>Husk</small><h3>Coir and garden</h3></div></div>
+    <div class="col"><img src="assets/walk3.jpg" alt=""><div><small>Shell, trunk, leaves</small><h3>Building and interiors</h3></div></div>
+  </div>
+  <div class="stores">
+    <div class="ph"><img src="assets/walk1.jpg" alt="The first mmore than a nut experience store, Aluva"></div>
+    <div><span class="kick">Experience stores</span><h2 style="margin:14px 0 24px;font-size:clamp(32px,3.6vw,52px)">Coming to more cities.</h2>
+      <div class="st">01 · Aluva, Kerala<em class="o">Open</em></div><div class="st">02 · Next store<em>Coming soon</em></div><div class="st">03 · Next store<em>Coming soon</em></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px"><a class="btn d" href="tel:+919995777432">Partner with us</a><a class="btn o" href="https://mezhukkattil.com" target="_blank" rel="noopener">Mezhukkattil Mills</a></div></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 Mezhukkattil Mills · Aluva, Kerala</span><span>Coconut since 1976</span></div></footer>
+<script src="assets/app.js?v=1797581106"></script>
+</body>
+</html>
