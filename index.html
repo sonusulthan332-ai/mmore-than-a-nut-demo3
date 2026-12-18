@@ -67,7 +67,7 @@ h1,h2,h3{font-family:var(--fh);font-weight:300;letter-spacing:-.025em;line-heigh
 #fall{perspective:900px}
 #sky,#ground{will-change:transform}
 #husk{background:radial-gradient(ellipse at 50% 55%,#3a2715 0%,#1c130b 55%,#120c07 100%)}
-.fibre{position:absolute;z-index:3;left:50%;top:50%;width:6px;height:60px;border-radius:3px;background:linear-gradient(#c9a26a,#8a6236);opacity:0;transform-origin:50% 100%}
+.fibre{display:none;position:absolute;z-index:3;left:50%;top:50%;width:6px;height:60px;border-radius:3px;background:linear-gradient(#c9a26a,#8a6236);opacity:0;transform-origin:50% 100%}
 .card{position:absolute;z-index:5;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);opacity:0}
 .card img{width:100%;height:100%;object-fit:cover}
 .card figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(18,12,7,.85));font-family:var(--fh);font-size:15px}
@@ -215,6 +215,25 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .oilstage{top:auto;bottom:4vh;transform:translateX(-50%);height:62vh}
   #husk .beat.b .chips li{font-size:12px}
 }
+
+#anatomy{background:radial-gradient(ellipse at 60% 50%,#2c1e11 0%,#120c07 70%)}
+.anat{right:clamp(0px,2vw,30px);width:min(56vw,720px)}
+.ahead{position:absolute;z-index:6;left:clamp(20px,6vw,90px);top:clamp(100px,16vh,150px);max-width:420px}
+.ahead h2{font-size:clamp(32px,4.2vw,60px)}
+.ahead em{font-style:normal;color:var(--sand)}
+.layers{position:absolute;z-index:6;left:clamp(20px,6vw,90px);top:calc(clamp(100px,16vh,150px) + 150px);list-style:none;max-width:400px;counter-reset:l}
+.layers li{padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative;opacity:.25;transition:opacity .35s}
+.layers li.on{opacity:1}
+.layers li::before{counter-increment:l;content:"0" counter(l);position:absolute;left:0;top:12px;font-family:var(--fh);font-size:13px;color:var(--gold)}
+.layers b{display:block;font-family:var(--fh);font-weight:400;font-size:19px}
+.layers span{font-size:14px;color:var(--mute)}
+@media (max-width:820px){
+  .anat{width:84vw;bottom:auto;top:16vh}
+  .ahead{top:84px}.ahead h2{font-size:28px}
+  .layers{top:auto;bottom:40px;left:20px;right:20px;max-width:none}
+  .layers li{display:none;opacity:1;border:0;padding-left:34px}
+  .layers li.on{display:block}
+}
 </style>
 </head>
 <body class="lock">
@@ -254,14 +273,28 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="beat t" id="c2"><h2>Three gifts: <em>the kernel, the shell and the water.</em></h2></div>
 </section>
 
+<!-- 3b anatomy -->
+<section id="anatomy" class="scene" data-n="3" data-t="Inside out">
+  <div class="stage anat"><canvas id="cvOrbit" width="640" height="640" aria-label="Camera circling a half coconut showing every layer"></canvas></div>
+  <div class="ahead"><span class="kick">Chapter 3 · Inside out</span><h2>Six layers, <em>all of them useful.</em></h2></div>
+  <ol class="layers" id="layers">
+    <li><b>Exocarp</b><span>The smooth outer skin.</span></li>
+    <li><b>Mesocarp</b><span>The thick fibrous husk. It becomes coir.</span></li>
+    <li><b>Endocarp</b><span>The hard shell, with its three eyes. It becomes bowls, lamps and tiles.</span></li>
+    <li><b>Testa</b><span>The thin brown skin on the meat.</span></li>
+    <li><b>Endosperm</b><span>The white meat. It becomes oil, milk, powder and paste.</span></li>
+    <li><b>Coconut water</b><span>Naturally sweet, and the start of coconut sugar.</span></li>
+  </ol>
+</section>
+
 <!-- 4 inside -->
 <section id="inside" class="scene" data-n="4" data-t="Three gifts">
-  <div class="gift" id="g1"><div class="head"><span class="kick">Gift one · The kernel</span><h2>The white heart.</h2><p>Pressed into oil, grated fresh, dried and ground into superfine milk powder.</p><ul class="chips"><li>Coconut oil</li><li>Virgin coconut oil</li><li>Grated coconut</li><li>Milk powder</li><li>Paste</li><li>Flour</li></ul><p class="stage-label" id="klab">The kernel</p></div>
-    <div class="stage wide"><canvas id="cvKernel" width="840" height="560" aria-label="Camera moving from the kernel to grated coconut to milk powder"></canvas></div></div>
+  <div class="gift" id="g1"><div class="head"><span class="kick">Gift one · The kernel</span><h2>The white heart.</h2><p>Pressed into oil, grated fresh, dried and ground into superfine milk powder.</p><ul class="chips"><li>Coconut oil</li><li>Virgin coconut oil</li><li>Grated coconut</li><li>Milk powder</li><li>Paste</li><li>Flour</li></ul></div>
+    <div class="stage"><img src="assets/seq2/orbit/012.webp" alt="The white coconut meat inside the shell"></div></div>
   <div class="gift" id="g2"><div class="head"><span class="kick">Gift two · The shell</span><h2>Hard, warm, beautiful.</h2><p>Polished into bowls and lamps, carved into jewellery, set into mosaic tiles.</p><ul class="chips"><li>Bowls</li><li>Shell lamps</li><li>Ladles</li><li>Jewellery</li><li>Mosaic tiles</li><li>Cladding</li></ul></div>
-    <div class="stage"><img src="assets/seq/crack/059.webp" alt="Two coconut halves"></div></div>
+    <div class="stage"><img src="assets/seq2/crack/047.webp" alt="The coconut shell cracked open"></div></div>
   <div class="gift" id="g3"><div class="head"><span class="kick">Gift three · The water and sap</span><h2>Naturally sweet.</h2><p>Tender coconut water, and the sap of the flower turned into coconut sugar and nata de coco.</p><ul class="chips"><li>Tender coconut water</li><li>Coconut sugar</li><li>Nata de coco</li></ul></div>
-    <div class="stage"><canvas id="cvGreen" width="640" height="640" aria-label="A tender green coconut turning"></canvas></div></div>
+    <div class="stage"><img src="assets/seq2/crack/030.webp" alt="Coconut water spilling from the opened shell"></div></div>
   <div class="steps"><span id="s1">Kernel</span><span id="s2">Shell</span><span id="s3">Water</span></div>
 </section>
 
@@ -335,6 +368,6 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></section>
 </main>
 <footer><div class="w"><span>© 2026 Mezhukkattil Mills · Aluva, Kerala</span><span>Coconut since 1976</span></div></footer>
-<script src="assets/app.js?v=1797581106"></script>
+<script src="assets/app.js?v=1797596362"></script>
 </body>
 </html>
