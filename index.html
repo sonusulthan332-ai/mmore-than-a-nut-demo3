@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>mmore than a nut · The coconut store</title>
 <meta name="description" content="Walk into the mmore than a nut experience store: everything one coconut can become, from Mezhukkattil Mills, Aluva, since 1976.">
-<meta name="theme-color" content="#0c0a08">
+<meta name="theme-color" content="#f4ede1">
 <link rel="icon" href="assets/img/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1797664523">
+<link rel="stylesheet" href="assets/style.css?v=1797667963">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -25,7 +25,7 @@
 <header id="bar">
   <a class="brand" href="#top" aria-label="mmore than a nut, back to the top"><svg id="mark" viewBox="0 0 40 40" aria-hidden="true"><path id="markPath" d=""/></svg><span>mmore than a nut</span></a>
   <nav>
-    <a href="#store">The store</a><a href="#nut">The nut</a><a href="#legacy">Legacy</a><a href="#visit" class="cta">Plan a visit</a>
+    <a href="#store">The store</a><a href="#nut">The coconut</a><a href="#legacy">Legacy</a><a href="#visit" class="cta">Plan a visit</a>
   </nav>
   <button id="snd" class="snd" aria-pressed="false" aria-label="Sound"><i></i><i></i><i></i><i></i></button>
 </header>
@@ -34,30 +34,31 @@
   <!-- ONE long store walk: outside → doors → six bays → lounge at sunset -->
   <section id="store" class="room" data-room="store">
     <div class="pane">
-      <div class="ov hero" data-a="0" data-b=".075">
-        <p class="kick">Aluva, Kerala · since 1976</p>
-        <h1>The coconut<br>store</h1>
-        <p class="lead">Everything one coconut can become, under one roof. Scroll to walk in.</p>
+      <div class="ov hero glass" data-a="0" data-b=".075">
+        <p class="kick">Mezhukkattil Mills · Aluva · since 1976</p>
+        <h1>Everything the<br>coconut tree gives.</h1>
+        <p class="lead">Fifty years of coconut, now one brand. Scroll to walk into the first experience store.</p>
         <div class="scrollcue"><span></span>Scroll</div>
       </div>
-      <div class="ov doors" data-a=".085" data-b=".155">
-        <p class="kick">Doors open</p>
+      <div class="ov doors glass" data-a=".085" data-b=".155">
+        <p class="kick">Come in</p>
         <h2>From a copra mill<br>to a coconut world.</h2>
       </div>
 
-      <div class="ov bay" id="bayCard" data-a=".17" data-b=".8">
-        <div class="bay-top"><span class="bay-n"><b id="bayRoll"><i>0</i><i>1</i></b><small>/06</small></span><span class="bay-from" id="bayFrom">From the kernel</span></div>
-        <h2 id="bayName">Oil</h2>
-        <p id="bayLine">Pressed at our mill.</p>
-        <dl class="specs" id="baySpecs"></dl>
-        <div class="sw-row"><span>Light the wall</span><div class="sw" id="baySw"></div></div>
+      <div class="ov bay glass" id="bayCard" data-a=".17" data-b=".9">
+        <p class="bay-kick" id="bayKick">Collection 1 · From the kernel</p>
+        <h2 id="bayName">Coconut oils</h2>
+        <p id="bayLine"></p>
+        <p class="shelf-h">On these shelves</p>
+        <ul class="shelf" id="bayShelf"></ul>
+        <p class="fact" id="bayFact"></p>
       </div>
-      <nav class="baynav" id="bayNav" data-a=".17" data-b=".8" aria-label="Bays"></nav>
+      <nav class="baynav" id="bayNav" data-a=".17" data-b=".9" aria-label="Collections"></nav>
 
-      <div class="ov lounge" data-a=".83" data-b=".99">
-        <p class="kick">The tasting lounge</p>
-        <h2>Sit with it<br>till the sun goes.</h2>
-        <p class="lead">Tender coconut at the bar, the grove through the glass.</p>
+      <div class="ov lounge glass" data-a=".915" data-b="1.1">
+        <p class="kick">Aluva, Kerala · opened 2025</p>
+        <h2>See, touch and taste<br>the whole tree.</h2>
+        <p class="lead">The first mmore than a nut experience store is open at our mill in Aluva, and more are on the way.</p>
       </div>
       <div class="chap" id="chap"><span id="chapN">01</span><span id="chapT">Outside</span></div>
       <div class="loading" id="ld">Building the store <b id="ldPct">0%</b></div>
@@ -68,16 +69,15 @@
   <section id="nut" class="room" data-room="nut">
     <div class="pane">
       <div class="nut-txt">
-        <p class="kick">One nut, up close</p>
+        <p class="kick">One coconut, up close</p>
         <h2 id="nutH">Whole.</h2>
         <p id="nutP">Fallen from a sixty-foot palm, husk and all.</p>
         <div class="views" id="views"></div>
-        <div class="sw-row"><span>Light wall</span><div class="sw" id="nutSw"></div></div>
       </div>
       <div class="parts" id="parts">
         <div data-k="husk"><b>Husk</b><span>Coir, mats, rope, pots</span></div>
         <div data-k="shell"><b>Shell</b><span>Bowls, lamps, jewellery, tiles</span></div>
-        <div data-k="meat"><b>Kernel</b><span>Oil, milk powder, grated</span></div>
+        <div data-k="meat"><b>Kernel</b><span>Oil, milk powder, paste, flour</span></div>
         <div data-k="water"><b>Water</b><span>Tender coconut, nata de coco</span></div>
       </div>
       <p class="drag">Drag to turn</p>
@@ -114,7 +114,7 @@
       <div>
         <p class="kick">Plan a visit</p>
         <h2>Come and walk it<br>for real.</h2>
-        <p class="lead">The first store opens in Aluva. More cities are coming.</p>
+        <p class="lead">The first experience store is open at our mill in Aluva. Leave your name and day, and we'll keep your pass at the door.</p>
         <form id="vf" autocomplete="off">
           <label>Your name<input name="n" required maxlength="40" placeholder="Name"></label>
           <label>Day<input name="d" type="date" required></label>
@@ -124,10 +124,10 @@
       </div>
       <div class="pass" id="pass" aria-live="polite">
         <div class="pass-in">
-          <div class="pass-top"><img src="assets/img/logo-light.png" alt="mmore than a nut"><span>Visitor pass</span></div>
+          <div class="pass-top"><img src="assets/img/logo-dark.png" alt="mmore than a nut"><span>Visitor pass</span></div>
           <div class="pass-name" id="pName">Your name</div>
           <div class="pass-row"><div><small>Day</small><b id="pDay">—</b></div><div><small>Store</small><b id="pStore">Aluva</b></div><div><small>Pass</small><b id="pNo">MN-0000</b></div></div>
-          <div class="pass-foot">Show this at the door · concept demo</div>
+          <div class="pass-foot">Mezhukkattil Mills, Aluva, Kochi, Kerala · concept demo</div>
         </div>
       </div>
     </div>
@@ -143,6 +143,6 @@
   </footer>
 </main>
 <noscript><p style="padding:40px;color:#eee">This store is a 3D experience and needs JavaScript.</p></noscript>
-<script src="assets/app.js?v=1797664523"></script>
+<script src="assets/app.js?v=1797667963"></script>
 </body>
 </html>
